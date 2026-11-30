@@ -23,18 +23,7 @@
       "mcp__xcode__InvokeDebuggerCommand",
       "Bash(git reset --hard:*)",
       "Bash(git checkout --:*)",
-      "Bash(rm -rf:*)",
-      "Bash(npm run deploy:*)",
-      "Bash(npm run migrate:*)",
-      "Bash(npm run discover:*)",
-      "Bash(npm run add-url:*)",
-      "Bash(npm run repair:*)",
-      "Bash(npm run validity-check:*)",
-      "Bash(npm run embed:*)",
-      "Bash(npm run re-embed:*)",
-      "Bash(psql:*)",
-      "Bash(ssh root@fsd.snowmonkey.co.uk:*)",
-      "Bash(docker compose -f docker-compose.production.yml:*)"
+      "Bash(rm -rf:*)"
     ]
   },
   "sandbox": {

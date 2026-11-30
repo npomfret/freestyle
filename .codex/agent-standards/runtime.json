@@ -123,5 +123,31 @@
       ]
     }
   },
-  "rules": []
+  "rules": [
+    {
+      "source": ".claude/rules/backend.md",
+      "paths": [],
+      "body": "# Backend And Pipeline Rules\n\nApplies to `src/**`.\n\n- Server routes live in `src/server.ts`; shared resource/query behavior belongs in `src/lib/**`.\n- Reuse catalog/query/provider abstractions before creating a new helper or wrapper.\n- API handlers should validate request input at the boundary, use shared catalog functions for data access, and return stable JSON or markdown via existing formatting helpers.\n- LLM-provider behavior is sensitive. Preserve the existing provider boundary in `src/lib/llm.ts`, `gemini-*`, `ollama-provider.ts`, and `local-provider.ts` unless explicitly asked to redesign it.\n- Discovery, repair, recheck, embedding, and queue scripts can mutate the database. Treat them as operational workflows, not harmless local scripts.\n- Records go through `src/lib/logger.ts`, which emits newline-delimited JSON; never `console` in application code.\n- Pipeline jobs write logs to `tmp/logs/<process>.log`; check it when debugging a job, without exposing secrets.\n- For an API change, check request validation, response shape, markdown negotiation where it applies, and the impact on `web/src/types.ts` and `web/src/api.ts`.\n- Repo map and conventions: `.claude/references/architecture-map.md`, `.claude/references/conventions.md`.\n"
+    },
+    {
+      "source": ".claude/rules/database.md",
+      "paths": [],
+      "body": "# Database Rules\n\nApplies to `db/**` and any `src/**` code that reads or writes Postgres.\n\n- `db/schema.sql` is the canonical bootstrap schema. Migration files in `db/migrate-*.sql` must be idempotent enough to reason about safely.\n- Consider transaction boundaries for multi-step writes and read-modify-write behavior.\n- Consider indexes and query shape when adding filters, joins, search paths, or looped queries.\n- Preserve existing resource, kind, topic, region, link-check, queue, analysis and embedding relationships and invariants unless explicitly changing the data model.\n- Know which database a change touches: local Docker Postgres, the remote DB over the `npm run db:tunnel` tunnel, or production.\n- Schema and migration conventions: `.claude/references/database-conventions.md`.\n- Run migrations, direct write SQL and scripts that mutate the remote database when the task calls for them; state it in your report.\n"
+    },
+    {
+      "source": ".claude/rules/frontend.md",
+      "paths": [],
+      "body": "# Frontend Rules\n\nApplies to `web/**`.\n\n- This is a catalog and search tool, not a landing page: no landing-page or decorative redesign patterns unless explicitly requested.\n- The frontend is a Vite/React app with app-level data hooks in `web/src/hooks.ts`, API wrappers in `web/src/api.ts`, and presentational/resource UI in component files.\n- Do not grow `App.tsx` into a dumping ground. Extract coherent components, hooks, and view helpers when a UI change becomes hard to scan.\n- Keep API response types in `web/src/types.ts` aligned with backend response shapes.\n- Reuse existing CSS class semantics in `web/src/App.css` and `web/src/index.css`; introduce new semantic names only when the concept is distinct.\n- Conventions: `.claude/references/frontend-conventions.md`; repo map: `.claude/references/architecture-map.md`.\n- Check responsive behavior for visible UI changes. Run `npm run build:web` when frontend build behavior could be affected.\n"
+    },
+    {
+      "source": ".claude/rules/global.md",
+      "paths": [],
+      "body": "# Global Standing Rules\n\nApplies to the whole repository.\n\n- Search before writing. For non-trivial work, inspect callers, consumers, tests, similarly named files, and shared helpers before making edits.\n- Refactor for readiness when the existing shape is weak. Do not force new behavior into a poor abstraction just to keep the diff small.\n- Prefer less code when behavior is equivalent. Remove stale branches, duplicate helpers, dead wrappers, and superseded implementations after a replacement.\n- Avoid vague records and unchecked boundary shapes unless there is a clear, documented reason.\n- Use fail-fast error handling. Catch locally only to recover, translate at a boundary, or add required cleanup/context.\n- Audit per the `auditing` standard, through `src/lib/logger.ts`, with `serializeError(err)` for exceptions.\n- Keep formatting mechanical. Run the formatter on touched TS/TSX/JS/JSX/JSON files.\n- Do not make unrelated refactors or formatting sweeps while solving a scoped task.\n"
+    },
+    {
+      "source": ".claude/rules/ops.md",
+      "paths": [],
+      "body": "# Operations Rules\n\nApplies to deploy, Docker, SSH, environment files, and production-adjacent work.\n\n- Production target is `fsd.snowmonkey.co.uk`; deployment is via `npm run deploy` and Docker Compose files in this repo.\n- `.env` and `.env.production` may contain secrets. Read only what is necessary and never print secret values in summaries.\n- Run deploys, production Docker Compose commands and SSH commands when the task calls for them; state it in your report.\n- For local DB-backed development, assume the SSH tunnel from `npm run db:tunnel` is required unless the task explicitly says to use local Docker Postgres.\n"
+    }
+  ]
 }

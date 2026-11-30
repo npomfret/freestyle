@@ -3,9 +3,9 @@
 ## TypeScript
 
 - Prefer precise exported types at module boundaries.
-- Keep runtime validation at input boundaries: HTTP request handlers, CLI args, env parsing, provider responses, and DB rows where shape is uncertain.
+- Keep runtime validation at input boundaries: HTTP request handlers, CLI args, configuration files, provider responses, and DB rows where shape is uncertain.
 - Use existing discriminated unions and literal types where available; do not widen domain fields to string for convenience.
-- Avoid defaulting missing config silently unless the repo already documents that behavior.
+- For new or changed configuration, load explicitly supplied files, validate once at startup and inject typed settings. Existing dotenv and environment reads are legacy behavior, not an exception to the shared runtime-configuration standard.
 
 ## Errors
 

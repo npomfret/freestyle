@@ -1,45 +1,11 @@
 # Freestyle
 
-Freestyle catalogs free and near-free developer resources. The backend is TypeScript on Express/Postgres, pipeline scripts use LLM providers to discover/repair/check resources, and `web/` is a small Vite/React frontend. Postgres uses pgvector and trigram search; Docker is used for deployment.
+Freestyle is a TypeScript/Express and Postgres resource catalog with a Vite/React frontend. See [README](README.md) and the [architecture map](.claude/references/architecture-map.md).
 
-Lifecycle: not evidenced (status unknown). A production deploy target exists (`root@fsd.snowmonkey.co.uk`, `docker-compose.production.yml`).
-
-## Non-Negotiables
-
-- Before editing, identify the applicable skill and rule files. If no convention covers the change, decide, follow the nearest existing pattern, and note the decision in your report.
-- Prefer existing dependencies and patterns. When you introduce a new dependency, abstraction layer, file layout, naming scheme, database mutation pattern, or LLM provider behavior, say why in your report. Run production deploys when the task calls for them and state it in your report.
-- Treat the remote database as real production-like data. Anything using `DATABASE_URL`, `npm run db:tunnel`, migrations, deploys, discovery, repair, validity checks, embeddings, or queue processing can affect important data.
-- If an approved convention changes, update the relevant `.claude` rule, skill, or reference file in the same change.
-
-## Canonical Commands
-
-- Format: `npm run format -- <files>` or `npm run format`
-- Test backend unit tests: `npm test`
-- Typecheck both roots: `npm run compile`
-- Start API: `npm run server` (requires DB tunnel for DB-backed work)
-- Start frontend: `npm run dev:web`
-- Build frontend: `npm run build:web`
-- Deploy: `npm run deploy` (when the task calls for it; state it in your report)
-- Pipeline and DB scripts (`discover`, `repair`, `validity-check`, `embed`, `migrate`, `db:tunnel`, and others) are listed in `package.json`; most write to the remote database, so see Dangerous Areas.
-
-## Routing
-
-- Global standing rules: `.claude/rules/global.md`
-- Repo map: `.claude/references/architecture-map.md`
-
-## Dangerous Areas
-
-- Write-capable DB scripts are run when the task calls for them, and stated in your report: `discover`, `add-url`, `repair`, `validity-check`, `embed`, `re-embed`, `migrate`, queue processing, or direct `psql` writes.
-- Paid LLM/API calls (provider runs, including while reproducing a bug) are made when the task calls for them, and stated in your report.
-- Touching deployment files and running `npm run deploy`, Docker Compose production commands, or SSH commands against `fsd.snowmonkey.co.uk` are done when the task calls for them; state it in your report.
-- Do not edit `dist/`, `web/dist/`, `node_modules/`, lockfiles, generated logs, or `tmp/` artifacts unless the task specifically requires it.
-
-## Code intelligence
-
-- Use WebStorm's MCP server (`mcp__webstorm__*`) when the IDE has the project open, for the languages it analyses (not Python): `search_symbol` and `get_symbol_info` to find a symbol, `analyze_calls` for callers and callees, `rename_refactoring` for renames.
-- Otherwise use ordinary search: `rg` for the symbol, then read its callers.
-- Check a shared function's callers before changing it.
-- Never rename symbols with blind find-and-replace. Use `rename_refactoring` when WebStorm is connected; otherwise rename, then `rg` for the old name to confirm nothing is left.
+- `npm test` runs backend tests; `npm run compile` checks both TypeScript roots; `npm run build:web` builds the frontend; `npm run format -- <files>` formats selected files.
+- The remote database contains real data. Database scripts, migrations, deployment and provider calls can change it or incur costs; run them when the task calls for them and report the action. See [operations](docs/operations.md) and [deployment](docs/deploy.md).
+- Do not edit generated `dist/`, `web/dist/`, `node_modules/`, logs or `tmp/` artifacts unless required by the task.
+- Update the relevant project rule or reference when an approved convention changes.
 
 <!-- agent-standards:begin -->
 ## Operating contract

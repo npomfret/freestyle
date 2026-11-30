@@ -6,6 +6,27 @@ This project can be deployed on `fsd.snowmonkey.co.uk` without changing the shar
 - `freestyle-app`: Node/Express app serving both the API and the built frontend on `3001`
 - Shared nginx: external to this repo, proxies the public hostname to `freestyle-app:3001` on `snowmonkey-proxy-network`
 
+### Deploy from your laptop
+
+`npm run deploy` orchestrates the whole thing locally:
+
+1. **Pre-flight**: working tree clean, on the deploy branch, in sync with `upstream/<branch>`, `npm run compile` passes.
+2. **Remote**: SSHes to the server, runs `git pull --ff-only && npm run deploy:build && npm run deploy:up` in `/opt/freestyle`.
+3. **Verify**: polls `/health` until it responds or times out.
+
+Any step failing aborts the deploy before the next one runs, so a bad commit or a type error never reaches the server.
+
+Overridable via env vars when you need to deploy to a different target or branch:
+
+- `DEPLOY_HOST` — default `root@fsd.snowmonkey.co.uk`
+- `DEPLOY_PATH` — default `/opt/freestyle`
+- `DEPLOY_BRANCH` — default `main`
+- `DEPLOY_HEALTH_URL` — default `http://127.0.0.1:3001/health` (curled from the server)
+- `HEALTH_ATTEMPTS` — default `10`
+
+The individual steps (`deploy:build`, `deploy:db`, `deploy:up`, `deploy:logs`) still exist for when you want to run them manually on the server — they all shell out to `docker compose -f docker-compose.production.yml --env-file .env.production`.
+
+
 ## 1. Prepare the server
 
 ```bash

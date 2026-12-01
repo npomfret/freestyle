@@ -93,7 +93,7 @@
     },
     ".codex/agent-standards/plugins/database/.claude-plugin/plugin.json": {
       "source": "plugin:database@npomfret/.claude-plugin/plugin.json",
-      "sha256": "f852037be57d1818e762ca5165ee3e0bed4df06033d45af026978e7a715f33f7",
+      "sha256": "7a5681da09c101d9febf577d1c92f5e3909511c2e92d58650a8f5494d9255441",
       "link": false,
       "executable": false
     },
@@ -106,6 +106,12 @@
     ".codex/agent-standards/plugins/database/skills/database/SKILL.md": {
       "source": "plugin:database@npomfret/skills/database/SKILL.md",
       "sha256": "21945de7452f548f9617388e0b4d3ab71c067d8ab6b0a100acf23aba786f0226",
+      "link": false,
+      "executable": false
+    },
+    ".codex/agent-standards/plugins/database/skills/postgres-realtime/SKILL.md": {
+      "source": "plugin:database@npomfret/skills/postgres-realtime/SKILL.md",
+      "sha256": "0e47b4e63ed2bd533b0e0915b8533fbbef598ae1e348075199401038f0aadefd",
       "link": false,
       "executable": false
     },
@@ -303,7 +309,7 @@
     },
     ".codex/agent-standards/plugins/workflow/.claude-plugin/plugin.json": {
       "source": "plugin:workflow@npomfret/.claude-plugin/plugin.json",
-      "sha256": "6853bc0aae9c7d6342c147aa441810ee1d2bce864ba00e37de7b28b63fd3bd64",
+      "sha256": "994a0673d5234996c18308db123f23dad28100dcac154ffae4c297518fa9dc5b",
       "link": false,
       "executable": false
     },
@@ -369,7 +375,7 @@
     },
     ".codex/hooks.json": {
       "source": "templates/codex-hooks.py",
-      "sha256": "543671aada64ba0659384497702aeedc49bb70c4ff176cdc98ac0557b1d83fe5",
+      "sha256": "b18569d5a39fa80979c6cb28d51599a6d7e705ce420d77d2e9d33e09f3a1a055",
       "link": false,
       "executable": false
     },

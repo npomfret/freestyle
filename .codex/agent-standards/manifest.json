@@ -93,13 +93,13 @@
     },
     ".codex/agent-standards/plugins/database/.claude-plugin/plugin.json": {
       "source": "plugin:database@npomfret/.claude-plugin/plugin.json",
-      "sha256": "dde29029dc802e21f394814f041d62b1b8ee3fa1ec8f71f9e7a3df3ee85aa428",
+      "sha256": "198d5b5b8c1368bf72235206493bf66ae9439ef6ade6d24a0587fcc776a8a48a",
       "link": false,
       "executable": false
     },
     ".codex/agent-standards/plugins/database/agents/database-change-reviewer.md": {
       "source": "plugin:database@npomfret/agents/database-change-reviewer.md",
-      "sha256": "d30f839dc1643bfbd93dea19e9bd58a70fb7a7d9c0cfeb7de1dec4f8d8bbfb2e",
+      "sha256": "18416df2c712da0f2ea28ba45dd9c8d87262c7b88d0994033b1dbf829538e408",
       "link": false,
       "executable": false
     },
@@ -249,13 +249,13 @@
     },
     ".codex/agent-standards/plugins/ui/.claude-plugin/plugin.json": {
       "source": "plugin:ui@npomfret/.claude-plugin/plugin.json",
-      "sha256": "e0c461d6fa7efaeb50e376350d20b70c34b165f64a261d700e0cfcd505e82a75",
+      "sha256": "de361a28155121c55f7b3b2d02a022594aa98587ed58ec7126307b064c8f7882",
       "link": false,
       "executable": false
     },
     ".codex/agent-standards/plugins/ui/agents/ui-change-reviewer.md": {
       "source": "plugin:ui@npomfret/agents/ui-change-reviewer.md",
-      "sha256": "6cc97878acdbbe59629c7dc4836e049f9e7af63c085c061263fa1df4b2c587fa",
+      "sha256": "ae36f6fff55c5be935f4dc5c5e5fa48db6fb9af9cffd2f8d8fee61d9768d9be1",
       "link": false,
       "executable": false
     },
@@ -309,13 +309,13 @@
     },
     ".codex/agent-standards/plugins/workflow/.claude-plugin/plugin.json": {
       "source": "plugin:workflow@npomfret/.claude-plugin/plugin.json",
-      "sha256": "994a0673d5234996c18308db123f23dad28100dcac154ffae4c297518fa9dc5b",
+      "sha256": "77f30225bee4796f3d96dd9867be0e1f4f01c68ea97e512c77dd5fe17231b487",
       "link": false,
       "executable": false
     },
     ".codex/agent-standards/plugins/workflow/agents/change-reviewer.md": {
       "source": "plugin:workflow@npomfret/agents/change-reviewer.md",
-      "sha256": "1f458000700a038001dc089496dd7eb23b5a83930deff191ddb8b7d385195479",
+      "sha256": "bfc5f17ef29511369fc6feb1a9ecb994f6399a07fc7a69589e27d65557269860",
       "link": false,
       "executable": false
     },
@@ -351,31 +351,31 @@
     },
     ".codex/agents/change-reviewer.toml": {
       "source": "plugin:workflow@npomfret/agents/change-reviewer.md",
-      "sha256": "20ff568ad2df4f818f53fffb53bd7b3d7754e7f85e7513bb08c41832980799be",
+      "sha256": "d4e7dadc0aed68f8fb353f9f735c54a2389b00951ef07f8cc000b83c2c1e8730",
       "link": false,
       "executable": false
     },
     ".codex/agents/database-change-reviewer.toml": {
       "source": "plugin:database@npomfret/agents/database-change-reviewer.md",
-      "sha256": "a4fc9370c40c7c423d6a7d2b840f40b3f14ccf9d4760a63515b163830c89ed73",
+      "sha256": "210074e314aed47175743c9a2dcd8f138b10750659bbc879dd9d448a01ef03c3",
       "link": false,
       "executable": false
     },
     ".codex/agents/failure-investigator.toml": {
       "source": ".claude/agents/failure-investigator.md",
-      "sha256": "9db1d84a2d6ca1980966d9b64c1a0b2505985266f2cc83bf58e4ed5d5beac14a",
+      "sha256": "3cce9b2c2c8aa84bf9f064af5df2719ced7cf35eff3b78712cd2c1808824ec1a",
       "link": false,
       "executable": false
     },
     ".codex/agents/ui-change-reviewer.toml": {
       "source": "plugin:ui@npomfret/agents/ui-change-reviewer.md",
-      "sha256": "1a213c18d294f90a98392e19cc12bbe4dc1d8311c77a23ba41cd9ca093ee2d55",
+      "sha256": "7910df94b4df4df7407ab680dae4ceb49ad2a17890dba6d95c48a348dd21d249",
       "link": false,
       "executable": false
     },
     ".codex/hooks.json": {
       "source": "templates/codex-hooks.py",
-      "sha256": "421625e399c391172c4310709542269893bbf0daddec6e246da4b14a301c9961",
+      "sha256": "a583e39df3c25066e3f29a32e50ff76fe79152489587965d8d3f8f7590d78c43",
       "link": false,
       "executable": false
     },

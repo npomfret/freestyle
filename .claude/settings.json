@@ -59,7 +59,8 @@
     "playwright@claude-plugins-official": true,
     "browser@npomfret": true,
     "localization@npomfret": false,
-    "apple-shipping@npomfret": false
+    "apple-shipping@npomfret": false,
+    "jenkins@npomfret": false
   },
   "enabledMcpjsonServers": ["webstorm"],
   "extraKnownMarketplaces": {

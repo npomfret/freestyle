@@ -1,7 +1,7 @@
 ---
 name: database-change-reviewer
 description: Reviews schema, migration and SQL changes before commit. Delegate for any diff that adds or alters tables, constraints, indexes, migrations, queries, transactions or stored third-party payloads. Give it the diff and the success criteria. Returns constraint, atomicity, query-plan and migration findings with evidence.
-tools: Read, Grep, Glob, Bash
+tools: Read, Grep, Glob, Bash, Skill
 skills:
   - database
   - review-changes

@@ -1,7 +1,7 @@
 ---
 name: failure-investigator
 description: Evidence collection, reproduction and hypothesis testing for a failure whose cause is unclear (bug, crash, flaky test, red build). Delegate when collecting logs or reproducing can run apart from the main task. Give it the symptom, where it occurs and what has been tried. Returns evidence, a reproduction and the tested hypothesis, not a fix.
-tools: Read, Grep, Glob, Bash
+tools: Read, Grep, Glob, Bash, Skill
 skills:
   - coding:investigate-failure
   - auditing:auditing

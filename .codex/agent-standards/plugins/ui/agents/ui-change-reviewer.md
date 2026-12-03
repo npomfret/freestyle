@@ -1,7 +1,7 @@
 ---
 name: ui-change-reviewer
 description: Reviews user-interface changes, web or native, before commit. Delegate when screens, components, copy or shared controls changed. Give it the diff and the success criteria. Returns findings on unrequested headings, missing icons and tooltips, accessibility, localisation, shared-component reuse and propagation to all callers.
-tools: Read, Grep, Glob, Bash
+tools: Read, Grep, Glob, Bash, Skill
 skills:
   - ui-implementation
   - web-factoring

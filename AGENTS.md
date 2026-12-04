@@ -34,5 +34,7 @@ Freestyle is a TypeScript/Express and Postgres resource catalog with a Vite/Reac
 Also read these always-on project rules before work: [backend](.claude/rules/backend.md), [database](.claude/rules/database.md), [frontend](.claude/rules/frontend.md), [global](.claude/rules/global.md), [ops](.claude/rules/ops.md).
 In Codex, use native skills and specialists for equivalent Claude invocations; referenced `.claude/` files remain canonical project knowledge.
 
-*Managed by `npomfret/agent-standards`; edit the shared sources there.*
+*Edit shared agent skills and standards at their source in [agent-standards](https://github.com/npomfret/agent-standards).*
+
+*[Snowmonkey Proxy Common](https://github.com/npomfret/snowmonkey-proxy-common) owns shared staging, production and tools infrastructure, including the CI servers. Make shared server changes there.*
 <!-- agent-standards:end -->

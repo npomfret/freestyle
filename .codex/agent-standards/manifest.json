@@ -309,7 +309,7 @@
     },
     ".codex/agent-standards/plugins/workflow/.claude-plugin/plugin.json": {
       "source": "plugin:workflow@npomfret/.claude-plugin/plugin.json",
-      "sha256": "77f30225bee4796f3d96dd9867be0e1f4f01c68ea97e512c77dd5fe17231b487",
+      "sha256": "7d807d47056f868fc7d1e9c733bfcb4265f7dcb28094cc59f0bd97b2ea57a236",
       "link": false,
       "executable": false
     },
@@ -319,9 +319,27 @@
       "link": false,
       "executable": false
     },
+    ".codex/agent-standards/plugins/workflow/hooks/hooks.json": {
+      "source": "plugin:workflow@npomfret/hooks/hooks.json",
+      "sha256": "c1472ec8a6d606b0f42a11247166367ba31516506ce96e2f10e2e3b726658583",
+      "link": false,
+      "executable": false
+    },
+    ".codex/agent-standards/plugins/workflow/scripts/prune_worktrees.py": {
+      "source": "plugin:workflow@npomfret/scripts/prune_worktrees.py",
+      "sha256": "4a57520ef07bc84b8024e950ba172b2cc4bab16de19bff4184560bd64c1e0f86",
+      "link": false,
+      "executable": false
+    },
+    ".codex/agent-standards/plugins/workflow/scripts/prune_worktrees_hook.py": {
+      "source": "plugin:workflow@npomfret/scripts/prune_worktrees_hook.py",
+      "sha256": "164018ceea2ec64bcabe95f3e323ecd51ecfc6d18b5000bbfa74430dbaffc8d5",
+      "link": false,
+      "executable": false
+    },
     ".codex/agent-standards/plugins/workflow/skills/git-delivery/SKILL.md": {
       "source": "plugin:workflow@npomfret/skills/git-delivery/SKILL.md",
-      "sha256": "d58ded3fdd038586c23eb0e196f8645269aaebcef1d04e8759c466bad6f6fff4",
+      "sha256": "9698ada33beddda08993dc27d336f27897d9b6fb415f762a0ad0db0411001388",
       "link": false,
       "executable": false
     },
@@ -345,7 +363,7 @@
     },
     ".codex/agent-standards/runtime.json": {
       "source": "project and enabled-plugin configuration",
-      "sha256": "b996d2e689c46acd9f517e9ac6a3d9a502051a57fdae850e70f269e7d9a13181",
+      "sha256": "680c1f3266ca030760caa37f8ffaf1681525e2b75b7aebe611c8a7b5d69024bd",
       "link": false,
       "executable": false
     },
@@ -375,7 +393,7 @@
     },
     ".codex/hooks.json": {
       "source": "templates/codex-hooks.py",
-      "sha256": "a583e39df3c25066e3f29a32e50ff76fe79152489587965d8d3f8f7590d78c43",
+      "sha256": "34975a5cba8f5ac630cda9c49651e388b4781baa888eba2331bb08d36d1e2f6c",
       "link": false,
       "executable": false
     },

@@ -267,7 +267,7 @@
     },
     ".codex/agent-standards/plugins/web-factoring/.claude-plugin/plugin.json": {
       "source": "plugin:web-factoring@npomfret/.claude-plugin/plugin.json",
-      "sha256": "831e90ba83f50a210b736f711a78ec25350b7c9a8599d28c00a18463e681f765",
+      "sha256": "bb5a47fbd781065e40e606c0a14c653b9c3fefcd15abc45ac572880274dcced4",
       "link": false,
       "executable": false
     },
@@ -285,7 +285,7 @@
     },
     ".codex/agent-standards/plugins/web-factoring/skills/web-factoring/SKILL.md": {
       "source": "plugin:web-factoring@npomfret/skills/web-factoring/SKILL.md",
-      "sha256": "44958b8a4e5f74d52d19e8cb5092d0e4210db84bba77e0fecb7f75dee4ed36a4",
+      "sha256": "7835fa5be2671831033bc28348b1fb820821b3d5ed3d4f65b92d1e8548390960",
       "link": false,
       "executable": false
     },
@@ -387,13 +387,13 @@
     },
     ".codex/agents/ui-change-reviewer.toml": {
       "source": "plugin:ui@npomfret/agents/ui-change-reviewer.md",
-      "sha256": "7910df94b4df4df7407ab680dae4ceb49ad2a17890dba6d95c48a348dd21d249",
+      "sha256": "0512cf8dcfa878ea0950ca7873288590d5d8b79fd403b05dbe2e9255e9477de7",
       "link": false,
       "executable": false
     },
     ".codex/hooks.json": {
       "source": "templates/codex-hooks.py",
-      "sha256": "dacb1a765a4c05de6a8d72ff310356bfa28dabbe2ea81e0f22d8d15c82fcb0be",
+      "sha256": "125c25c4662837b57ec530762f2e9df8f55f1e9810ebaa7ff7aaa1e056300642",
       "link": false,
       "executable": false
     },

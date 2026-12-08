@@ -1,0 +1,10 @@
+{
+  "roots": [
+    "web/src"
+  ],
+  "styling": "plain-css",
+  "apiClient": [
+    "web/src/api.ts"
+  ],
+  "trustedFrom": "a4b155e08b48fa975c6710f528247dd700139e3b"
+}

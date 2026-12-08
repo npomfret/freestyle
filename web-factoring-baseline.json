@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "web/src/App.css": {
+      "design-literal": 215
+    },
+    "web/src/App.tsx": {
+      "raw-element": 6,
+      "undefined-token": 1
+    },
+    "web/src/ResourceCard.tsx": {
+      "raw-element": 2
+    },
+    "web/src/ResourceModal.tsx": {
+      "raw-element": 5
+    },
+    "web/src/hooks.ts": {
+      "unused-export": 1
+    },
+    "web/src/types.ts": {
+      "unused-export": 1
+    }
+  },
+  "version": 1
+}

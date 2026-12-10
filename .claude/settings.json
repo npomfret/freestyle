@@ -22,8 +22,7 @@
       "mcp__xcode__RunCodeSnippet",
       "mcp__xcode__InvokeDebuggerCommand",
       "Bash(git reset --hard:*)",
-      "Bash(git checkout --:*)",
-      "Bash(rm -rf:*)"
+      "Bash(git checkout --:*)"
     ]
   },
   "sandbox": {

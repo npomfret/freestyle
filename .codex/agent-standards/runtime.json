@@ -10,6 +10,7 @@
     "playwright@claude-plugins-official": ".codex/agent-standards/plugins/playwright",
     "scripting@npomfret": ".codex/agent-standards/plugins/scripting",
     "task-files@npomfret": ".codex/agent-standards/plugins/task-files",
+    "taste-skill@npomfret": ".codex/agent-standards/plugins/taste-skill",
     "testing@npomfret": ".codex/agent-standards/plugins/testing",
     "typesafe@typesafe-ai": ".codex/agent-standards/plugins/typesafe",
     "ui@npomfret": ".codex/agent-standards/plugins/ui",

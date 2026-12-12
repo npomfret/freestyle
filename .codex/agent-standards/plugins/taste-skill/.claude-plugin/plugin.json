@@ -1,0 +1,10 @@
+{
+  "name": "taste-skill",
+  "description": "Leonxlnx's original Taste UI skill, adapted from taste-skill-classics at 5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305 for shared design systems, accessibility and strict data contracts",
+  "version": "1.0.0",
+  "author": {
+    "name": "Leonxlnx"
+  },
+  "homepage": "https://github.com/Leonxlnx/taste-skill-classics",
+  "license": "MIT"
+}

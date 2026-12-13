@@ -7,30 +7,18 @@ description: Any visible user interface, web or native (React, SwiftUI, UIKit, A
 
 Web projects also use `web-factoring`; Apple projects follow the project's Apple HIG skill. Before committing a change to screens, components or copy, spawn `ui-change-reviewer` on the diff (Codex: `spawn_agent`; Claude Code: the Agent tool) and resolve its findings.
 
-Keep web and native interfaces concise. Every visible word must help the person understand their task, make a decision or act.
+Design the default interface for experienced users on web and native platforms. Use familiar controls, grouping and concise wording.
 
-Design the default interface for an expert who knows the task and familiar controls. Keep optional explanations available on demand through tooltips and information popovers.
-
-- Never add a heading or subheading unless the user explicitly instructs you to add it. A component's heading slot, an existing screen's headings or an agent's preference for explaining a layout does not supply that instruction. Use layout, grouping and familiar controls to organise the interface.
-- Use a recognisable icon with an explanatory tooltip whenever an icon can communicate the action. Use button text only when a suitable icon cannot communicate it adequately. Give every icon control an accessible name and make its tooltip available on keyboard focus as well as hover. Where localization applies, localise accessible names and tooltip text through the project catalogue (see the localization skill).
-- Use nicely formatted hover/focus tooltips for concise explanations of an element or action. Tooltips remain non-interactive.
-- Where a fuller explanation is useful, provide a small info icon that opens a popover when activated by click, tap or keyboard. Keep that explanatory content inside the optional popover. Give the control an accessible name and support appropriate focus and dismissal behaviour.
-- Describe the person's task and the outcome they need to understand. Explanations of internal services, requests, validation pipelines, caching, engines and implementation steps are forbidden unless explicitly requested or essential to a user decision. Keep debug counts, IDs, timings and implementation status out of shipped interfaces unless requested.
-- Keep action labels concise and familiar. For example, a necessary text action can say “Submit”. Do not expand it into a description of sending a form to a server and running internal validation. This illustrates the wording rule wherever an action is represented.
-- Preserve accessible names, field/group labels, icon tooltips and platform help text. Include necessary errors, recovery steps, useful empty states and consequences of destructive actions without waiting for a separate request.
-- For other helper text, ask whether removing it would leave the person stuck or lose a needed fact. Say each thing once, in the user's vocabulary.
-- Apply these rules to SwiftUI headers, footers and captions as well as web copy. Existing unnecessary text is not a pattern to copy; removing it is separate work unless requested.
-
-Review changed screens for unrequested headings, actions that could use suitable icons, redundant explanations and exposed implementation details before completing UI work.
+- Add headings or subheadings only on explicit request.
+- Prefer recognisable icons with accessible names and non-interactive hover/focus tooltips. Use short text actions when icons are ambiguous.
+- Put longer explanations in optional info popovers accessible by pointer, touch and keyboard. Handle focus and dismissal.
+- Preserve labels, accessibility help, errors, recovery steps, useful empty states and destructive consequences. Localise visible and accessible content through the project catalogue where applicable.
+- Omit implementation details unless requested or essential to a decision. Keep diagnostics out unless requested.
+- Review changed screens for redundant copy, unrequested headings, opportunities for icons and exposed internals. Leave unrelated cleanup separate.
 ### Keep the UI layer thin
 
-For software with a UI, separate rendering and platform interaction from application behaviour. Keep the UI layer focused on layout, binding model state to the screen and forwarding user actions to application-owned operations. This applies across web and native UI frameworks.
-
-- Put business rules, validation decisions, calculations, workflow and state transitions in UI-independent models or collaborators. Make them directly constructible with injected capabilities and testable entirely in memory.
-- Let the UI react to changes in that model and translate input into meaningful operations. Keep DOM access, UI elements, platform events and rendering details at the UI boundary. Behaviour code must be callable without mounting components or launching a browser, simulator or desktop application.
-- When adding behaviour to a view or component, identify which decisions can move behind that boundary. Give those decisions a cohesive owner and keep framework-specific glue small.
-- Cover as much meaningful behaviour as possible with fast, reliable unit tests of those models and collaborators. Keep UI-driven tests focused on the rendering, binding and interaction contracts that require the real UI boundary. Avoid duplicating extensive behavioural coverage through expensive UI scenarios.
-- Account for the cost of browser, simulator and desktop automation, including tests that take over the developer's screen. Design the boundary so ordinary behavioural tests can run without those resources.
+- Views render model state, handle platform interaction and forward actions. Keep validation decisions, calculations, business rules and transitions in UI-independent models with injected collaborators.
+- Unit-test behaviour in memory. Reserve UI automation for rendering, bindings and interactions that need a real screen.
 ### Shared UI design system
 
 Apply these rules to every UI platform, including web, macOS, iOS and Android. Every app-wide visual decision, primitive and reusable composed component must have a central, discoverable owner.

@@ -4,20 +4,7 @@ description: Browser front-end code. Use when writing or refactoring React, Vue 
 ---
 
 Keep shared browser behavior and design decisions in shared homes. Features compose those pieces. Visual design guidance chooses the look; these conventions govern its implementation.
-### Shared UI design system
-
-Apply these rules to every UI platform, including web, macOS, iOS and Android. Every app-wide visual decision, primitive and reusable composed component must have a central, discoverable owner.
-
-- Keep app-wide colours, typography, spacing, dimensions, corners, borders, surfaces, elevation, icons, motion and state treatments in a shared design-token layer. Name tokens for semantic roles and use them consistently across applicable surfaces.
-- Build shared primitives from those tokens, then build reusable composed components from the primitives. Centralise complex components as deliberately as simple controls. Feature screens compose the shared system.
-- Assume every new on-screen element or composition will be reused. Factor meaningful UI pieces into named, discoverable reusable components from first use, including pieces that currently have only one caller. Keep them independently accessible to other features. Do not hide reusable structure inside another component or wait for a second use before extracting it. A component remaining single-use is an acceptable cost of this policy.
-- Give shared components ownership of appearance, interaction, accessibility and supported states. Expose meaningful semantic variants. Feature code supplies domain content and layout choices permitted by the component contract.
-- Make the system easy to find through cohesive modules, stable names and a maintained entry point or catalogue identifying tokens, primitives and composed components. Keep it current as shared components change.
-- Before creating or changing UI, inspect that entry point and search existing components by purpose, appearance and behaviour. Reuse or extend the canonical owner. Do not recreate its appearance locally or copy an implementation into another feature.
-- Route shared decisions through their owners. Feature-local values and overrides must not bypass component appearance or state policy. Put genuinely local geometry at the boundary that owns it.
-- When introducing a shared replacement, migrate all applicable callers and remove superseded implementations in the same change. Include loading, empty, error, disabled, preview and alternate-layout paths where applicable.
-- Verify the system's propagation claim. Changing an app-wide token or shared component must reach every applicable consumer. Inventory callers and justified exceptions, and inspect representative rendered states that exercise distinct rules. Report any unverified surfaces explicitly.
-- Keep platform implementations faithful to the same product meaning while respecting platform interaction and accessibility requirements. When one product spans platforms, keep corresponding design decisions aligned and make required platform differences explicit.
+For screens and controls, load `ui-implementation` for shared design and copy rules before editing.
 ### Browser design bindings
 
 - Script and styles read the same token definitions. Themes change semantic roles. Keep breakpoints and reduced-motion treatment in that layer, and remove tokens with their last consumer.

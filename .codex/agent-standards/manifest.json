@@ -93,7 +93,7 @@
     },
     ".codex/agent-standards/plugins/database/.claude-plugin/plugin.json": {
       "source": "plugin:database@npomfret/.claude-plugin/plugin.json",
-      "sha256": "bb68e10c753da9981b994f2b26bd5d933e2ac9da42e52c4a1c40ce71da50287d",
+      "sha256": "e3a53282ace13927fb4fb7827e14ec183431c82e11eb44e809b7d52df2267664",
       "link": false,
       "executable": false
     },
@@ -105,7 +105,7 @@
     },
     ".codex/agent-standards/plugins/database/skills/database/SKILL.md": {
       "source": "plugin:database@npomfret/skills/database/SKILL.md",
-      "sha256": "914ec428f36c1c509840851616a4986f8852a2f3f86cd0aa1a7d5e2d1219bf7b",
+      "sha256": "e11c5245ac04e7f65499e32cc3c404644ff9ad8ea1a24d8b4d6d87a1405ed46c",
       "link": false,
       "executable": false
     },
@@ -399,7 +399,7 @@
     },
     ".codex/agents/database-change-reviewer.toml": {
       "source": "plugin:database@npomfret/agents/database-change-reviewer.md",
-      "sha256": "dab499f9d0e016b751024e03b6565d9d164de720837cc69edad1a81d361593ae",
+      "sha256": "baa1908f7c165308c50064c080b802fbd7c6a968d6a0cf6cf660c148942a70af",
       "link": false,
       "executable": false
     },
@@ -417,7 +417,7 @@
     },
     ".codex/hooks.json": {
       "source": "templates/codex-hooks.py",
-      "sha256": "5c99b64260b670af97e1841c118c33a535555251830e5e17ce1da9af27a93aa8",
+      "sha256": "b63b0263fe92d933c5c27a632a5762f610ecf2ebf71481680caa85d80170ee6c",
       "link": false,
       "executable": false
     },

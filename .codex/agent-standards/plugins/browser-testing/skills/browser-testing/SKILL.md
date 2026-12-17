@@ -3,6 +3,8 @@ name: browser-testing
 description: Browser-driven tests. Use for Playwright or Vitest browser mode tests, page objects, locators, end-to-end flows through a web UI, and failing or flaky browser tests, including "test the login flow" and "the e2e keeps failing". Not for unit tests, iOS tests, or using a browser to look at a page while developing.
 ---
 
+Read `docs/testing.md` and check the affected package's scripts and runner configuration. Distinguish browser component tests from end-to-end tests. A browser provider does not imply the Playwright Test CLI is available. If no browser suite exists, report that before proposing a command.
+
 Apply the shared UI rules to Playwright and browser-mode tests, including component tests.
 ### Shared UI testing rules
 
@@ -27,9 +29,9 @@ Rules 3, 4, 7 and unique matching in rule 2 have no exceptions. For other depart
 - Keep page access, URL assertions and fresh locator construction in page objects. Use protected locator methods. Never cache element handles or observations.
 - Narrow by role and accessible name, then label, placeholder, visible text or alt text in that order. For example, find the Expenses region, the Rent row and its Delete button. Give icon buttons a matching accessible name and tooltip.
 - Name unnamed sections in markup with `aria-labelledby`. Avoid CSS, XPath, DOM structure, attributes and positional selectors. Reserve `data-testid` for documented exceptions under rule 2.
-- Wrap retrying assertions in the audited driver. Use `not.toBeVisible()` or `toHaveCount(0)` for disappearance and `expect.poll()` for non-locator values. Never use timer delays or network idle for readiness.
-- Enter via static `navigateTo(page)` or its fixture. Verify both URL and destination landmarks. Include relevant URLs and visible state in failures, preserving the cause.
+- Wrap retrying assertions in the audited driver. With Playwright Test use `not.toBeVisible()` or `toHaveCount(0)` for disappearance and `expect.poll()` for non-locator values. Never use timer delays or network idle for readiness.
+- For page navigation, enter via static `navigateTo(page)` or its fixture. Verify both URL and destination landmarks. For component mounts use the existing render fixture and verify observable readiness without requiring navigation. Include relevant URLs and visible state in failures, preserving the cause.
 - Use real browser events. Never use force or synthetic dispatch. Limit `toPass` to rule 7 recovery.
-- Install MSW handlers or `page.route` before navigation. Set `retries: 0` and use `--repeat-each` for deliberate timing verification.
+- Install request stubs before render or navigation using the project's fixture, such as MSW or Playwright's `page.route`. With Playwright Test set `retries: 0` and use `--repeat-each` for deliberate timing verification. With other runners use their native assertion, interception and repeat mechanisms and disable retries.
 
 *Generated from `npomfret/agent-standards`. Edit the standard there, not this copy.*

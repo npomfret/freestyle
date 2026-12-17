@@ -7,6 +7,8 @@ description: Any visible user interface, web or native (React, SwiftUI, UIKit, A
 
 Web projects also use `web-factoring`; Apple projects follow the project's Apple HIG skill. Before committing a change to screens, components or copy, spawn `ui-change-reviewer` on the diff (Codex: `spawn_agent`; Claude Code: the Agent tool) and resolve its findings.
 
+Read `docs/testing.md` and the local accessibility and design guides for supported states and devices. Inspect the rendered result at the relevant sizes, text scales and interaction states. Check accessible names, focus, navigation and feedback using the applicable input methods. Record what was inspected and any gaps. A screenshot file alone proves neither appearance nor accessibility.
+
 Design the default interface for experienced users on web and native platforms. Use familiar controls, grouping and concise wording.
 
 - Add headings or subheadings only on explicit request.
